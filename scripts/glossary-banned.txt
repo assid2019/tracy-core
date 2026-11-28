@@ -1,0 +1,40 @@
+# Banned glossary synonyms (docs/glossary.md), one Perl regex per line.
+# Each is matched as a whole word, case-insensitive, in src/.
+# A lookaround on a line allows only a browser or ARIA name that Tracy cannot rename.
+add items?
+logs?
+records?
+notes?
+(?<!\.)(?<!readonly )transcripts?
+(?<!no-)speech
+voice input
+(?<!')todos?(?!')
+(?<!align-)(?<!justify-)items?
+reminders?
+entry
+entries
+(?<!task )(?<!task-)lists?(?!-style)
+inbox
+backlog
+complete
+completed
+(?<!aria-)checked
+finished
+closed
+(?<!\.)delete
+deleted
+clear
+cleared
+trash
+discard
+discarded
+prefix
+prefixes
+noise
+stop words
+microphone button
+recorder
+voice button
+inputs?
+text field
+fallback
