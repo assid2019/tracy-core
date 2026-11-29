@@ -5,26 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tracy Core</title>
 </head>
-<body style="font-family:sans-serif; text-align:center; margin-top:3em;">
-  <h1>🎙️ Tracy Core</h1>
-  <p>Press the mic. Say anything. Tracy listens.</p>
-  <button onclick="startListening()">🎤 Start Talking</button>
-  <p id="output" style="margin-top:2em; font-size:1.2em;"></p>
+<body>
+  <main>
+    <h1>Tracy</h1>
+    <p class="lede">Press the mic and say one task, or type it.</p>
 
-  <script>
-    function startListening() {
-      const output = document.getElementById('output');
-      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
-      recognition.lang = 'en-US';
-      recognition.start();
-      recognition.onresult = (e) => {
-        const text = e.results[0][0].transcript;
-        output.innerText = `🧠 Tracy heard: "${text}"`;
-      };
-      recognition.onerror = (e) => {
-        output.innerText = "Error: " + e.error;
-      };
-    }
-  </script>
+    <button id="mic" type="button" class="mic" aria-pressed="false">Mic</button>
+    <p id="mic-message" class="mic-message" hidden></p>
+
+    <form id="capture-form" class="capture-form" autocomplete="off">
+      <label for="type-box">Type a task</label>
+      <div class="capture-row">
+        <input id="type-box" type="text" enterkeyhint="done" />
+        <button type="submit">Capture</button>
+      </div>
+    </form>
+
+    <h2 id="tasks-heading">Tasks</h2>
+    <ul id="tasks" class="tasks" aria-labelledby="tasks-heading"></ul>
+    <p id="empty" class="empty">No tasks yet. Say or type one.</p>
+
+    <div id="undo-bar" class="undo-bar" hidden>
+      <span>Removed</span> <span aria-hidden="true">·</span>
+      <button id="undo" type="button">Undo</button>
+    </div>
+
+    <p id="announcer" class="visually-hidden" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
